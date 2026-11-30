@@ -16,6 +16,17 @@ class Karyawan {
     }
 }
 
+class Kendaraan {
+    constructor(merek, tahun) {
+        this.merek = merek;
+        this.tahun = tahun;
+    }
+
+    info() {
+        return `${this.merek}, tahun ${this.tahun}`;
+    }
+}
+
 // class anak
 
 class Manajer extends Karyawan {
@@ -49,9 +60,25 @@ class Magang extends Karyawan {
     }
 }
 
+class Mobil extends Kendaraan {
+    constructor(merek, tahun, jumlahPintu) {
+        super(merek,tahun);
+        this.jumlahPintu = jumlahPintu;
+    }
+
+    bukaBagasi() {
+        console.log(`Bagasi ${this.merek} dibuka`);
+    }
+}
+
+class Motor extends Kendaraan {}
+
 const budi = new Manajer("Budi", "M001", 10000000, 3000000);
 const sari = new staff("Sari", "S001", 5000000);
 const dina = new Magang("Dina", "G001", 2000000, "Universitas Ahmad Dahlan");
+const avanza = new Mobil("Toyota Avanza", 2022, 4);
+const beat = new Motor("Beat", 2023);
+
 dina.absen();
 dina.laporanMingguan();
 console.log(dina.infoGaji());
@@ -64,3 +91,7 @@ console.log("Tunjangan Budi", budi.tunjangan);
 console.log("Tunjangan Sari", sari.tunjangan);
 budi.rapatTim();
 console.log(`Total gaji Budi: Rp${budi.totalGaji().toLocaleString("id-ID")}`);
+console.log(avanza.info());
+console.log(beat.info());
+avanza.bukaBagasi();
+console.log(`Jumlah pintu: ${avanza.jumlahPintu}`);
