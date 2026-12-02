@@ -64,11 +64,22 @@ class EWallet extends Pembayaran {
     }
 }
 
+class Qris extends Pembayaran {
+    constructor(jumlah, Qris) {
+        super(jumlah);
+        this.Qris = Qris;
+    }
+
+    prosesPembayaran() {
+        console.log(`Pembayaran VIA Qris ${this.Qris} diproses`)
+    }
+}
 // PEMAKAIAN
 const daftarPembayaran = [
     new transferBank(150000, "BCA"),
     new EWallet(50000, "GoPay"),
     new EWallet(0, "OVO"),
+    new Qris(75000, "Warung Kopi"),
 ];
 
 for (const pembayaran of daftarPembayaran) {
