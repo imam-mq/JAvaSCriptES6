@@ -33,11 +33,23 @@ class Magang extends Karyawan {
     }
 }
 
+class Direktur extends Karyawan {
+    constructor(nama, gajiPokok, bonusTahunan) {
+        super(nama, gajiPokok);
+        this.bonusTahunan = bonusTahunan;
+    }
+
+    hitungGaji() {
+        return this.gajiPokok + (this.bonusTahunan / 12);
+    }
+}
+
 // semua karyawan dalam satu array
 const dataKaryawan = [
     new Manajer("Budi", 10000000, 3000000),
     new Staff("Sari", 5000000),
     new Magang("Dina", 2000000),
+    new Direktur("Andi", 20000000, 60000000), 
 ];
 
 for (const Karyawan of dataKaryawan) {
